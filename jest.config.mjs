@@ -75,7 +75,11 @@ export default {
   testTimeout: 70_000,
   transform: {
     '\\.[jt]sx?$': require.resolve('babel-jest'),
+    '\\.mjs$': require.resolve('babel-jest'),
   },
+  transformIgnorePatterns: [
+    '/node_modules/(?!@exodus/bytes|@asamuzakjp/dom-selector|@asamuzakjp/css-color|@csstools|parse5|tough-cookie|jsdom/)',
+  ],
   watchPathIgnorePatterns: [
     'coverage',
     '<rootDir>/packages/jest-worker/src/workers/__tests__/__temp__',
